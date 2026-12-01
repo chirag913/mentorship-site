@@ -137,6 +137,46 @@ ul, ol { padding: 0; list-style: none; }
 .proof-row b { color: var(--ink); }
 @media (min-width: 960px) { .hero { padding: 56px 0 96px; } .hero-grid { grid-template-columns: 1.1fr .9fr; gap: 64px; } .hero-ctas { grid-template-columns: auto auto; max-width: none; justify-content: start; } }
 
+/* student results */
+.wins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+@media (min-width: 900px) { .wins { grid-template-columns: repeat(4, 1fr); } }
+.win { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 16px 16px 14px; border-top: 3px solid var(--accent); }
+.win b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem); letter-spacing: -.03em; line-height: 1.05; }
+.win span { display: block; font-size: 13px; color: var(--muted); line-height: 1.35; margin-top: 6px; }
+.swipe.reviews { grid-auto-columns: 84%; }
+@media (min-width: 600px) { .swipe.reviews { grid-auto-columns: 46%; } }
+@media (min-width: 900px) { .swipe.reviews { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+.review { margin: 0; display: flex; flex-direction: column; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 22px 20px; }
+.review .res { align-self: flex-start; font-size: 12.5px; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); border-radius: var(--pill); padding: 5px 12px; }
+.review .qm { color: var(--accent); }
+.review blockquote { margin: 0; font-size: 1.02rem; line-height: 1.55; color: var(--ink); flex: 1; }
+.review figcaption { font-size: 13px; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--line); }
+.proof-note { font-size: 13px; color: var(--muted); margin-top: 16px; max-width: 62em; }
+
+/* VSL (self-hosted HLS, no third-party player or watermark) */
+.vsl { position: relative; aspect-ratio: 16 / 9; margin: 0 0 12px; border-radius: var(--r); overflow: hidden; background: #0d0d0d; box-shadow: 0 24px 50px -24px rgba(20,20,20,.5); }
+.vsl video { width: 100%; height: 100%; display: block; object-fit: cover; background: #0d0d0d; }
+.vsl-btn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; border: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.35)); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vsl-btn span { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: var(--pill); background: var(--accent); color: var(--accent-ink); font: 600 15px/1.2 var(--sans); box-shadow: 0 6px 0 -2px #C7400F, 0 12px 30px -8px rgba(0,0,0,.5); transition: transform .15s var(--ease); }
+.vsl-btn:hover span { transform: scale(1.04); }
+.js .vsl-btn.pulse span { animation: vslPulse 2.2s var(--ease) infinite; }
+@keyframes vslPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.vsl-end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; text-align: center; background: rgba(13,13,13,.95); color: var(--on-dark); }
+.vsl-end b { font-family: var(--display); font-size: clamp(1.15rem, 1rem + 1vw, 1.6rem); letter-spacing: -.02em; }
+.vsl-end .again { background: none; border: 0; color: var(--on-dark-2); font: 500 14px var(--sans); text-decoration: underline; cursor: pointer; min-height: 44px; }
+.vsl-note { font-size: 13.5px; color: var(--muted); }
+.hero-grid { row-gap: 22px; }
+.hero .hero-head .lead { margin-bottom: 0; }
+@media (min-width: 960px) {
+  .hero-grid { grid-template-columns: 1.05fr 1fr; grid-template-areas: "head vid" "act plan"; column-gap: 56px; row-gap: 28px; align-items: start; }
+  .hero-head { grid-area: head; align-self: center; }
+  .hero-head .h1 { font-size: clamp(2.6rem, 1.2rem + 2.9vw, 3.9rem); }
+  .hero-vid { grid-area: vid; align-self: center; }
+  .hero-act { grid-area: act; }
+  .hero-grid > .plan { grid-area: plan; }
+}
+@media (prefers-reduced-motion: reduce) { .js .vsl-btn.pulse span { animation: none; } }
+
 /* checklist card (signature) */
 .plan { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 22px; box-shadow: 0 24px 60px -30px rgba(20,20,20,.25); }
 .plan-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
@@ -295,6 +335,7 @@ footer a:hover { color: var(--ink); }
     <nav class="nav-links" aria-label="Primary">
       <a href="#how">How it works</a>
       <a href="#weeks">The 6 weeks</a>
+      <a href="#results">Results</a>
       <a href="#reels">Reels</a>
       <a href="#join">Price</a>
       <a href="#faq">FAQ</a>
@@ -308,10 +349,26 @@ footer a:hover { color: var(--ink); }
 <!-- HERO -->
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-head">
       <span class="kicker"><span class="dot"></span>Batch 1 starts 13 Dec · 6 weeks with Chirag Sharma</span>
       <h1 id="hero-title" class="h1">Launch your international store in <span class="mark">6 weeks</span>. AI does the heavy lifting.</h1>
       <p class="lead">Every week: one step-by-step lesson, the AI prompts to do it fast, and one task. Do the task, send it to me, move on. No guessing what to do next.</p>
+    </div>
+
+    <div class="hero-vid">
+      <div class="vsl" id="vsl">
+        <video playsinline muted preload="none" poster="/aidropshipping/vsl/1/poster.jpg" aria-label="4-minute video: what the AI Dropshipping Cohort covers"></video>
+        <button type="button" class="vsl-btn" data-vsl-play><span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch the 4-min video</span></button>
+        <div class="vsl-end" hidden>
+          <b>Ready to start? Batch 1 begins 13 Dec.</b>
+          <a class="btn btn-primary" href="#" data-pay>Join Batch 1 — ₹7,999 <span class="arr" aria-hidden="true">→</span></a>
+          <button type="button" class="again" data-vsl-again>Watch again</button>
+        </div>
+      </div>
+      <p class="vsl-note">Watch this first: what you'll build in 6 weeks, and who it's for.</p>
+    </div>
+
+    <div class="hero-act">
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#" data-pay>Join Batch 1 — ₹7,999 <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#weeks">See the 6 weeks</a>
@@ -345,6 +402,66 @@ footer a:hover { color: var(--ink); }
     <div class="fact rv"><span>Duration</span><b>6 weeks</b></div>
     <div class="fact rv"><span>Support</span><b>Direct on WhatsApp</b></div>
     <div class="fact rv"><span>Price</span><b>₹7,999 once</b></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="sec" id="results" aria-labelledby="results-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker"><span class="dot"></span>Student results</span>
+      <h2 id="results-title" class="h2">They did the work. <span class="mark">Here's what they sent me.</span></h2>
+      <p class="lead">Real messages from students of my earlier dropshipping course, India and international.</p>
+    </div>
+
+    <div class="wins">
+      <div class="win rv"><b>₹1.14 lakh</b><span>in a single day · India store</span></div>
+      <div class="win rv"><b>123 orders</b><span>in one day, up from 50–70</span></div>
+      <div class="win rv"><b>$6,625</b><span>in 30 days · international store</span></div>
+      <div class="win rv"><b>$4,369</b><span>in one month · US store</span></div>
+    </div>
+
+    <div class="swipe reviews" aria-label="What students said">
+      <figure class="review rv">
+        <span class="res">123 orders in a day</span>
+        <svg class="qm" width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path fill="currentColor" d="M0 22V12.6C0 5.4 3.9 1.2 11 0l1.2 3.1C8.3 4.3 6.4 6.7 6.2 10H11v12H0zm16 0V12.6C16 5.4 19.9 1.2 27 0l1.2 3.1c-3.9 1.2-5.8 3.6-6 6.9H27v12H16z"/></svg>
+        <blockquote>Thank you sir… aapki 1–2 tips use karke scale kiya. Aaj 117 orders so far, 120+ ho jaayenge. Pehle 50–70 orders per day the.</blockquote>
+        <figcaption>Student, earlier course · India store</figcaption>
+      </figure>
+      <figure class="review rv">
+        <span class="res">$4.5k in a month</span>
+        <svg class="qm" width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path fill="currentColor" d="M0 22V12.6C0 5.4 3.9 1.2 11 0l1.2 3.1C8.3 4.3 6.4 6.7 6.2 10H11v12H0zm16 0V12.6C16 5.4 19.9 1.2 27 0l1.2 3.1c-3.9 1.2-5.8 3.6-6 6.9H27v12H16z"/></svg>
+        <blockquote>Generated $4.5k solely using your Instagram influencer strategy. It works if you have the right product, create a brand and know how to market it with the help of influencers!</blockquote>
+        <figcaption>Student, earlier course · US store</figcaption>
+      </figure>
+      <figure class="review rv">
+        <span class="res">10x ROAS on day one</span>
+        <svg class="qm" width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path fill="currentColor" d="M0 22V12.6C0 5.4 3.9 1.2 11 0l1.2 3.1C8.3 4.3 6.4 6.7 6.2 10H11v12H0zm16 0V12.6C16 5.4 19.9 1.2 27 0l1.2 3.1c-3.9 1.2-5.8 3.6-6 6.9H27v12H16z"/></svg>
+        <blockquote>Sir, first day — in 1 hour.</blockquote>
+        <figcaption>Student, earlier course · India store · sent with an ads report showing 10x ROAS</figcaption>
+      </figure>
+      <figure class="review rv">
+        <span class="res">₹1.14 lakh in a day</span>
+        <svg class="qm" width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path fill="currentColor" d="M0 22V12.6C0 5.4 3.9 1.2 11 0l1.2 3.1C8.3 4.3 6.4 6.7 6.2 10H11v12H0zm16 0V12.6C16 5.4 19.9 1.2 27 0l1.2 3.1c-3.9 1.2-5.8 3.6-6 6.9H27v12H16z"/></svg>
+        <blockquote>…and I uninstalled the Shopify app because it's increasing the dopamine level. Next time I'll come to the meeting again.</blockquote>
+        <figcaption>Student, earlier course · India store</figcaption>
+      </figure>
+      <figure class="review rv">
+        <span class="res">First sale from Google Ads</span>
+        <svg class="qm" width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path fill="currentColor" d="M0 22V12.6C0 5.4 3.9 1.2 11 0l1.2 3.1C8.3 4.3 6.4 6.7 6.2 10H11v12H0zm16 0V12.6C16 5.4 19.9 1.2 27 0l1.2 3.1c-3.9 1.2-5.8 3.6-6 6.9H27v12H16z"/></svg>
+        <blockquote>Sir, finally got the first sale with Google Ads! Thank you sir, it's all possible because of you.</blockquote>
+        <figcaption>Student, earlier course · US store</figcaption>
+      </figure>
+      <figure class="review rv">
+        <span class="res">First Google Shopping sale</span>
+        <svg class="qm" width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path fill="currentColor" d="M0 22V12.6C0 5.4 3.9 1.2 11 0l1.2 3.1C8.3 4.3 6.4 6.7 6.2 10H11v12H0zm16 0V12.6C16 5.4 19.9 1.2 27 0l1.2 3.1c-3.9 1.2-5.8 3.6-6 6.9H27v12H16z"/></svg>
+        <blockquote>Thank you for your continuous support. Google Shopping is amazing, loved it! Learning all your strategies and looking forward to scaling Google Shopping ads. Thanks again, Chirag bhai!</blockquote>
+        <figcaption>Student, earlier course · US store</figcaption>
+      </figure>
+    </div>
+    <p class="swipe-hint">Swipe for more reviews →</p>
+
+    <p class="proof-note">Quoted from messages students sent me (lightly cleaned up, names kept private). Individual results, not typical or guaranteed: what you make depends on your product, your budget and how consistently you do the work.</p>
   </div>
 </section>
 
@@ -558,6 +675,70 @@ if (!PAY_LINK) $("#payNote").textContent = "Message me on WhatsApp and I'll send
 document.addEventListener("click", e => {
   if (e.target.closest("[data-pay]") && typeof gtag === "function") gtag("event", "begin_checkout", { value: 7999, currency: "INR", items: [{ item_name: "AI Dropshipping Cohort" }] });
 });
+
+// VSL: self-hosted adaptive stream (HLS). Starts muted with captions; one tap restarts it with sound.
+(function () {
+  const box = $("#vsl"); if (!box) return;
+  const v = box.querySelector("video"), btn = box.querySelector("[data-vsl-play]"), end = box.querySelector(".vsl-end");
+  const SRC = "/aidropshipping/vsl/1/master.m3u8";
+  const HLS_JS = "https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.light.min.js";
+  const ICON_SOUND = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+  const ev = (name, p) => { if (typeof gtag === "function") gtag("event", name, p || {}); };
+  let ready = null, withSound = false;
+  const marks = new Set();
+
+  function attach() {
+    if (ready) return ready;
+    ready = new Promise((res, rej) => {
+      if (window.MediaSource || window.ManagedMediaSource) {
+        const s = document.createElement("script");
+        s.src = HLS_JS; s.async = true;
+        s.onload = () => {
+          if (!window.Hls || !Hls.isSupported()) return native() ? res() : rej();
+          const h = new Hls({ capLevelToPlayerSize: true, maxBufferLength: 20, startLevel: -1 });
+          h.loadSource(SRC); h.attachMedia(v); h.on(Hls.Events.MANIFEST_PARSED, () => res());
+        };
+        s.onerror = () => native() ? res() : rej();
+        document.head.appendChild(s);
+      } else native() ? res() : rej();
+    });
+    return ready;
+  }
+  function native() {
+    if (!v.canPlayType("application/vnd.apple.mpegurl")) return false;
+    v.src = SRC; return true;
+  }
+  function playWithSound() {
+    withSound = true;
+    end.hidden = true; btn.hidden = true;
+    attach().then(() => {
+      v.muted = false; v.controls = true;
+      try { v.currentTime = 0; } catch (e) {}
+      return v.play();
+    }).catch(() => { btn.hidden = false; });
+    ev("vsl_play_sound");
+  }
+  btn.addEventListener("click", playWithSound);
+  box.querySelector("[data-vsl-again]").addEventListener("click", playWithSound);
+
+  v.addEventListener("timeupdate", () => {
+    if (!withSound || !v.duration) return;
+    const p = v.currentTime / v.duration;
+    [25, 50, 75, 95].forEach(m => { if (p * 100 >= m && !marks.has(m)) { marks.add(m); ev("vsl_progress", { percent: m }); } });
+  });
+  v.addEventListener("ended", () => { if (withSound) { v.controls = false; end.hidden = false; ev("vsl_complete"); } });
+
+  // Muted autoplay once the page has loaded (skipped for data-saver and reduced-motion users)
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (!reduceMotion && !saveData) {
+    const start = () => attach().then(() => { if (withSound) return; v.muted = true; return v.play(); }).then(() => {
+      if (withSound) return;
+      btn.querySelector("span").innerHTML = ICON_SOUND + "Tap to watch with sound";
+      btn.classList.add("pulse");
+    }).catch(() => {});
+    if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
+  }
+})();
 
 // Reels load from Instagram only when tapped, or when about to scroll into view
 function loadReel(frame) {
