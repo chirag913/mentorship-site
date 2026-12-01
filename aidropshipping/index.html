@@ -357,7 +357,7 @@ footer a:hover { color: var(--ink); }
 
     <div class="hero-vid">
       <div class="vsl" id="vsl">
-        <video playsinline muted preload="none" poster="/aidropshipping/vsl/2/poster.jpg" aria-label="4-minute video: what the AI Dropshipping Cohort covers"></video>
+        <video playsinline muted preload="none" poster="/aidropshipping/vsl/3/poster.jpg" aria-label="4-minute video: what the AI Dropshipping Cohort covers"></video>
         <button type="button" class="vsl-btn" data-vsl-play><span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch the 4-min video</span></button>
         <div class="vsl-end" hidden>
           <b>Ready to start? Batch 1 begins 13 Dec.</b>
@@ -681,7 +681,7 @@ document.addEventListener("click", e => {
 (function () {
   const box = $("#vsl"); if (!box) return;
   const v = box.querySelector("video"), btn = box.querySelector("[data-vsl-play]"), end = box.querySelector(".vsl-end");
-  const SRC = "/aidropshipping/vsl/2/master.m3u8";
+  const SRC = "/aidropshipping/vsl/3/master.m3u8";
   const HLS_JS = "https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.light.min.js";
   const ICON_SOUND = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
   const ev = (name, p) => { if (typeof gtag === "function") gtag("event", name, p || {}); };
