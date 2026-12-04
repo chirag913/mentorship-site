@@ -34,8 +34,8 @@
   "name": "AI Dropshipping Cohort",
   "description": "A 6-week cohort to launch an international dropshipping store using AI: weekly lessons, AI prompts, tasks and direct WhatsApp access.",
   "provider": { "@type": "Person", "name": "Chirag Sharma", "url": "https://chiragsharma.co/" },
-  "offers": { "@type": "Offer", "price": "7999", "priceCurrency": "INR", "category": "Paid" },
-  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "startDate": "2026-12-13", "courseWorkload": "P6W" }
+  "offers": { "@type": "Offer", "price": "7999", "priceCurrency": "INR", "category": "Paid", "priceValidUntil": "2026-12-06" },
+  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "startDate": "2026-12-15", "courseWorkload": "P6W" }
 }
 </script>
 
@@ -111,6 +111,11 @@ ul, ol { padding: 0; list-style: none; }
 /* top banner + nav */
 .banner { background: var(--ink); color: var(--on-dark); font-size: 13px; text-align: center; padding: 9px 16px; }
 .banner b { color: var(--accent); font-weight: 600; }
+.banner s, .price-card .anchor s { opacity: .75; }
+.launch-tag { justify-self: start; font-size: 13px; font-weight: 600; color: #141414; background: var(--accent); padding: 6px 12px; border-radius: 999px; }
+.cd:not(:empty)::before { content: " · "; }
+@media (max-width: 520px) { .hide-sm { display: none; } }
+.btn { gap: 0; } .btn .arr { margin-left: 10px; }
 .nav { position: sticky; top: 0; z-index: 50; background: rgba(251,250,247,.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s; }
 .nav.scrolled { border-bottom-color: var(--line); }
 .nav .wrap { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -287,7 +292,7 @@ footer a:hover { color: var(--ink); }
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="banner">Batch 1 starts <b>Sunday, 13 December</b> · limited seats · ₹7,999</div>
+<div class="banner"><span class="launch-only">Launch price <b>₹7,999</b> <s>₹15,000</s> · ends Sun 6 Dec<span class="hide-sm"> · </span></span><span class="hide-sm">Batch 1 starts 15 Dec</span></div>
 
 <header class="nav" id="nav">
   <div class="wrap">
@@ -299,7 +304,7 @@ footer a:hover { color: var(--ink); }
       <a href="#join">Price</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-primary" href="#join">Join · ₹7,999</a>
+    <a class="btn btn-primary" href="#join">Join ·&nbsp;<span class="p-now">₹7,999</span></a>
   </div>
 </header>
 
@@ -309,11 +314,11 @@ footer a:hover { color: var(--ink); }
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
-      <span class="kicker"><span class="dot"></span>Batch 1 starts 13 Dec · 6 weeks with Chirag Sharma</span>
+      <span class="kicker"><span class="dot"></span>Batch 1 starts 15 Dec · 6 weeks with Chirag Sharma</span>
       <h1 id="hero-title" class="h1">Launch your international store in <span class="mark">6 weeks</span>. AI does the heavy lifting.</h1>
       <p class="lead">Every week: one step-by-step lesson, the AI prompts to do it fast, and one task. Do the task, send it to me, move on. No guessing what to do next.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#" data-pay>Join Batch 1 — ₹7,999 <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="#" data-pay>Join Batch 1 —&nbsp;<span class="p-now">₹7,999</span> <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#weeks">See the 6 weeks</a>
       </div>
       <div class="proof-row">
@@ -333,7 +338,7 @@ footer a:hover { color: var(--ink); }
         <li><span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="4"><path d="M5 12l5 5 9-10"/></svg></span>First ads running<em>Wk 5</em></li>
         <li><span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="4"><path d="M5 12l5 5 9-10"/></svg></span>Numbers read, 30-day plan<em>Wk 6</em></li>
       </ol>
-      <div class="plan-foot"><span>One task a week</span><b>₹7,999</b></div>
+      <div class="plan-foot"><span>One task a week</span><b><span class="p-now">₹7,999</span></b></div>
     </aside>
   </div>
 </section>
@@ -341,10 +346,10 @@ footer a:hover { color: var(--ink); }
 <!-- FACTS -->
 <section aria-label="Cohort details" style="padding-bottom: clamp(56px, 8vw, 96px)">
   <div class="wrap facts">
-    <div class="fact rv"><span>Starts</span><b>13 December</b></div>
+    <div class="fact rv"><span>Starts</span><b>15 December</b></div>
     <div class="fact rv"><span>Duration</span><b>6 weeks</b></div>
     <div class="fact rv"><span>Support</span><b>Direct on WhatsApp</b></div>
-    <div class="fact rv"><span>Price</span><b>₹7,999 once</b></div>
+    <div class="fact rv"><span>Price</span><b><span class="p-now">₹7,999</span> <s class="launch-only" style="font-size:.8em;color:var(--muted);font-weight:500">₹15,000</s></b></div>
   </div>
 </section>
 
@@ -438,8 +443,9 @@ footer a:hover { color: var(--ink); }
       </ul>
 
       <aside class="price-card rv" aria-label="Price">
-        <p class="anchor">One 1:1 call with me is ₹2,499. All six weeks:</p>
-        <p class="big">₹7,999<small>one-time</small></p>
+        <p class="launch-tag launch-only">Launch price · ends Sun 6 Dec<span class="cd"></span></p>
+        <p class="anchor launch-only">Regular price <s>₹15,000</s> — from 7 Dec</p>
+        <p class="big"><span class="p-now">₹7,999</span><small>one-time</small></p>
         <ul>
           <li>6 weeks · lessons, prompts &amp; tasks</li>
           <li>Weekly Q&amp;A video from me</li>
@@ -501,7 +507,7 @@ footer a:hover { color: var(--ink); }
       <details open><summary>I've never done dropshipping. Is this okay?</summary><p>Yes — it's built for beginners. Week 1 starts from setting up your store, and every week has one clear task, so you always know what to do next.</p></details>
       <details><summary>Do I need to be good with AI?</summary><p>No. You get the prompts ready to copy and paste, and the lessons show exactly where to use them.</p></details>
       <details><summary>Can I sell internationally from India?</summary><p>Yes. Week 4 covers suppliers, shipping times and payment gateways that work for sellers based in India — the part most people get stuck on.</p></details>
-      <details><summary>How much do I need besides the ₹7,999?</summary><p>A small budget for your store (Shopify and a domain) and your first ad tests. We go through exactly what to spend, and when, in Week 1 — so you don't waste money before you're ready.</p></details>
+      <details><summary>How much do I need besides the course fee?</summary><p>A small budget for your store (Shopify and a domain) and your first ad tests. We go through exactly what to spend, and when, in Week 1 — so you don't waste money before you're ready.</p></details>
       <details><summary>Is it live or recorded?</summary><p>Recorded, so it fits around your job or studies. Lessons arrive on WhatsApp each week, and every Saturday I record a Q&amp;A video answering your questions. You can message me directly whenever you're stuck.</p></details>
       <details><summary>How big is the batch?</summary><p>Batch 1 is kept small on purpose, so I can reply to every question and look at every task myself.</p></details>
       <details><summary>How do I get access after paying?</summary><p>Right after payment you land on a page with the cohort group link — join in one tap, then send me a quick hi on WhatsApp. Your Week 1 lesson and task go up in the group.</p></details>
@@ -514,11 +520,11 @@ footer a:hover { color: var(--ink); }
 <!-- FINAL -->
 <section class="sec on-dark final" aria-labelledby="final-title">
   <div class="wrap">
-    <span class="kicker"><span class="dot"></span>Batch 1 starts 13 December · limited seats</span>
+    <span class="kicker"><span class="dot"></span>Batch 1 starts 15 December · limited seats</span>
     <h2 id="final-title" class="h2">Six weeks from now, your store could be live. <span class="mark">Or you could still be watching reels.</span></h2>
     <p class="lead">One lesson, one set of prompts, one task a week. Let's build it together.</p>
-    <a class="btn btn-primary" href="#" data-pay>Join Batch 1 — ₹7,999 <span class="arr" aria-hidden="true">→</span></a>
-    <p class="cta-note">Secure payment via Razorpay</p>
+    <a class="btn btn-primary" href="#" data-pay>Join Batch 1 —&nbsp;<span class="p-now">₹7,999</span> <span class="arr" aria-hidden="true">→</span></a>
+    <p class="cta-note"><span class="launch-only">₹7,999 launch price ends Sunday 6 Dec · </span>Secure payment via Razorpay</p>
   </div>
 </section>
 
@@ -537,7 +543,7 @@ footer a:hover { color: var(--ink); }
 </footer>
 
 <div class="sticky" id="sticky" aria-hidden="true">
-  <div class="sp"><b>₹7,999</b><span>Batch 1 · starts 13 Dec</span></div>
+  <div class="sp"><b><span class="p-now">₹7,999</span></b><span class="launch-only">Launch price · ends Sun</span><span class="after-launch" hidden>Batch 1 · starts 15 Dec</span></div>
   <a class="btn btn-primary" href="#" data-pay tabindex="-1">Join now <span class="arr" aria-hidden="true">→</span></a>
 </div>
 
@@ -545,18 +551,39 @@ footer a:hover { color: var(--ink); }
 /* ===== CONFIG ===== */
 const PAY_LINK = "https://rzp.io/rzp/xyFr6HVL";
 const WHATSAPP = "918447355977";
-const JOIN_MSG = "Hi Chirag, I want to join Batch 1 of the AI Dropshipping Cohort (₹7,999). Please send me the payment link.";
+// Launch price runs until this moment (IST). After it, the page switches to the regular price by itself.
+const LAUNCH_ENDS = new Date("2026-12-06T23:59:59+05:30");
+const LAUNCH_PRICE = 7999, REGULAR_PRICE = 15000;
+const PAY_LINK_REGULAR = ""; // Razorpay link for ₹15,000 — until set, buyers after the deadline go to WhatsApp
+const isLaunch = Date.now() < LAUNCH_ENDS.getTime();
+const PRICE = isLaunch ? LAUNCH_PRICE : REGULAR_PRICE;
+const JOIN_MSG = "Hi Chirag, I want to join Batch 1 of the AI Dropshipping Cohort (₹" + PRICE.toLocaleString("en-IN") + "). Please send me the payment link.";
 
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const joinHref = PAY_LINK || ("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(JOIN_MSG));
+const joinHref = (isLaunch ? PAY_LINK : PAY_LINK_REGULAR) || ("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(JOIN_MSG));
 
 $$("[data-pay]").forEach(a => { a.href = joinHref; a.target = "_blank"; a.rel = "noopener"; });
-if (!PAY_LINK) $("#payNote").textContent = "Message me on WhatsApp and I'll send your secure payment link.";
+if (!isLaunch) {
+  $$(".p-now").forEach(e => e.textContent = "₹" + REGULAR_PRICE.toLocaleString("en-IN"));
+  $$(".launch-only").forEach(e => e.hidden = true);
+  $$(".after-launch").forEach(e => e.hidden = false);
+  $$(".banner .hide-sm").forEach(e => e.classList.remove("hide-sm"));
+} else {
+  // Live countdown to the real deadline
+  const tick = () => {
+    const ms = LAUNCH_ENDS - Date.now();
+    if (ms <= 0) return location.reload();
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+    $$(".cd").forEach(e => e.textContent = (d ? d + "d " + h + "h" : h + "h " + m + "m") + " left");
+  };
+  tick(); setInterval(tick, 30000);
+}
+if (joinHref.includes("wa.me")) $("#payNote").textContent = "Message me on WhatsApp and I'll send your secure payment link.";
 
 document.addEventListener("click", e => {
-  if (e.target.closest("[data-pay]") && typeof gtag === "function") gtag("event", "begin_checkout", { value: 7999, currency: "INR", items: [{ item_name: "AI Dropshipping Cohort" }] });
+  if (e.target.closest("[data-pay]") && typeof gtag === "function") gtag("event", "begin_checkout", { value: PRICE, currency: "INR", items: [{ item_name: "AI Dropshipping Cohort" }] });
 });
 
 // Reels load from Instagram only when tapped, or when about to scroll into view
