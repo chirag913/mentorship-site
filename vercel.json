@@ -1,7 +1,4 @@
 {
-  "git": {
-    "deploymentEnabled": false
-  },
   "headers": [
     {
       "source": "/aidropshipping/vsl/(.*)",
@@ -68,3 +65,4 @@
     }
   }
 }
+
