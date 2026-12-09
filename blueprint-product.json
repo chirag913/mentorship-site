@@ -1,0 +1,16 @@
+{
+  "name": "AI Dropshipping Automation",
+  "creator": "Chirag Sharma",
+  "edition": "4.0",
+  "priceMinor": 199900,
+  "currency": "INR",
+  "route": "/ai-dropshipping-blueprint/",
+  "workflows": 14,
+  "markets": [
+    "international",
+    "india"
+  ],
+  "privateGuide": "blueprint-guide-v4.json",
+  "privateArchive": "blueprint-v4.zip",
+  "releaseStatus": "approval-and-QA-required"
+}

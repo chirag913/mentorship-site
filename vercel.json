@@ -61,8 +61,7 @@
   ],
   "functions": {
     "api/blueprint.mjs": {
-      "maxDuration": 30
+      "maxDuration": 60
     }
   }
 }
-
