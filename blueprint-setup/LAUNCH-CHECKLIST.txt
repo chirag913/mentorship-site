@@ -1,97 +1,41 @@
-LAUNCH CHECKLIST
+AI DROPSHIPPING AUTOMATION BY CHIRAG SHARMA - RELEASE v4
 
-1. REVIEW AND APPLY TO THE EXISTING REPOSITORY
-Create a branch from the current main. Copy the CONTENTS of site/ into the repository
-root, preserving all other files. Review differences before merging. The supplied
-vercel.json preserves the existing video headers and adds API duration, security
-headers and retired-media routing. If the repository changed after preparation,
-merge those configuration changes rather than overwriting newer settings.
-The original root mentorship page and unrelated offer routes are not replaced.
-Do not push or merge until you intend to trigger any connected hosting deployment.
+STATUS: CODE PREPARED; NOT YET VERIFIED FOR PRODUCTION SALES
 
-2. PRIVATE STORAGE AND DATABASE
-Use your own Supabase project. Run setup/database.sql in its SQL editor.
-Verify Row Level Security is on, and anon/authenticated cannot read order records.
-Verify bucket blueprint-private is PRIVATE, with no public read policies.
-Upload AI-Dropshipping-Blueprint-Prompt-Pack.zip as blueprint-v1.zip in that bucket.
-The ZIP must never be committed to the public repository or placed in site/.
-The backend reads it using the service-role key; no public storage URL is exposed.
-Configure routine backups and delete old rate-limit rows periodically.
+This branch contains the public application only. Never commit paid prompt
+payloads, buyer PDFs/ZIPs, source recordings, credentials or customer records.
 
-3. EMAIL
-Connect your verified sender domain to Resend and complete its DNS verification.
-EMAIL_FROM must be a sender on that domain. The approved Gmail is Reply-To/support;
-it cannot simply be used as an unverified From address.
-Transactional emails contain a protected access link, not an attached paid ZIP.
-No marketing subscription or marketing email is created by this implementation.
+BUYER FLOW
+Verified purchase -> optional three questions (budget, product research count,
+India or International/United States) -> one buyer page with actual plan summary,
+setup prompt, nine roadmap groups retaining14 prompts, resources and optional
+separate mentorship CTA. Supplied creator portrait is a public asset.
 
-4. VERCEL CONFIGURATION
-Keep the existing project/framework settings compatible with a static HTML site and
-Node functions in /api. The function uses Node built-ins and fetch, with no packages.
-Set each value from setup/environment.example in Vercel's private environment settings.
-Use an exact HTTPS SITE_URL origin, without trailing slash; it must match the domain
-where checkout is opened. Set DOWNLOAD_TOKEN_SECRET to at least 32 random characters.
-Keep CHECKOUT_ENABLED=false until staging is configured and the product file is present.
-Never put secrets into frontend JavaScript, GitHub commits, screenshots or this chat.
-Use separate test/live keys and preferably separate storage/database environments.
+PRIVATE FILES REQUIRED BEFORE DEPLOYING THIS BACKEND
+Existing private bucket: blueprint-private
+  blueprint-guide-v4.json
+  blueprint-v4.zip
+Use the separately supplied owner release bundle, not GitHub. Preserve old keys.
+Backend verifies captured payment, entitlement and refund status before delivery
+and applies a purchase-specific PDF licence. No public download URLs.
 
-5. RAZORPAY TEST MODE
-Use your merchant's test keys first. Configure automatic capture appropriately.
-Create a webhook at:
-  https://YOUR-APPROVED-HOST/api/blueprint?action=webhook
-Subscribe to payment.captured, refund.created and refund.processed.
-Use the same privately stored webhook secret as RAZORPAY_WEBHOOK_SECRET.
-The handler verifies the exact raw bytes and also checks current payment status.
-Set CHECKOUT_ENABLED=true only in the controlled staging environment for tests.
-No existing INR 7,999 cohort checkout link is reused.
+VERIFICATION COMPLETED LOCALLY
+51 unit/service tests, single-page DOM checks, chosen market/research count,
+copy behavior, private delivery/watermark fixtures. These use simulated services.
 
-6. REQUIRED END-TO-END STAGING CHECKS
-- Complete a Razorpay test payment. Verify amount INR 1,999 and currency INR.
-- Confirm the protected download opens and the ZIP extracts with all 18 files.
-- Confirm the delivery email arrives and Reply-To is the approved support address.
-- Close the checkout page after payment; confirm webhook-driven email still arrives.
-- Use Recover access and open its fresh link on another device.
-- Test cancellation, payment failure and an authorised-but-not-captured payment.
-- Replay captured webhook; confirm one order and no duplicate delivery email.
-- Refund a test payment; confirm old links no longer download.
-- Confirm anonymous users cannot fetch the private object or database rows directly.
-- Verify POST body signatures on the actual Vercel deployment, not only locally.
-- Check the old VSL route returns 404 under the new deployment.
-- Check mobile checkout, keyboard focus, reduced motion, page loading and email spam.
-- Run Lighthouse on staging. No Lighthouse/performance score is claimed in this kit.
+RELEASE HOLDS
+1. Confirm private v4 objects have been uploaded and match the intended edition.
+2. Complete desktop/mobile visual and full PDF privacy review. Raw VSL and source
+   footage remain excluded; only previously cleared silent extracts are included.
+3. Verify deployed test-mode payment, email receipt, access and licensed downloads.
+4. Obtain production deployment approval; then deploy the reviewed public diff.
+5. Only with explicit approval, run a real payment and confirm end-to-end receipt.
 
-7. FINAL MERCHANT DETAILS AND POLICIES
-Review the published seller disclosures required for your business/payment provider:
-legal seller identity, business correspondence address, grievance contact and applicable
-tax/invoice details. These were not supplied; no private home address or invented legal
-details were inserted. Add only an approved business contact/address where required.
-INR 1,999 is the total customer charge. Confirm your tax treatment/invoice setup without
-adding surprise charges. The payment function does not issue a tax invoice.
-Review the terms, delivery, privacy, retention and refund text for your actual operation.
+Do not infer launch readiness from passing unit tests or a successful Git push.
+Do not change cohort routes/entitlements. Keep existing private objects for rollback.
+The branch has automatic Git deployment disabled; leave that until deployment
+is authorised. No live payment, external message or ad spend is authorised here.
 
-8. PUBLIC LAUNCH, ONLY AFTER APPROVAL
-Confirm the production domain, account configuration and tests above. Add the final
-canonical URL and absolute social-image URL in the landing-page head. Remove the
-noindex,nofollow tag from the sales page only; keep access pages noindex.
-Set production keys, verified sender and CHECKOUT_ENABLED=true. Merge/deploy only
-when authorised. Perform a controlled live checkout/refund with merchant approval.
-Confirm funds, access email, download and records. Do not advertise until this passes.
-
-OPERATIONS
-Check failed webhook deliveries in Razorpay and resend them after resolving outages.
-Check email failures in Resend and delivery records in the database.
-If email fails after browser verification, the buyer still gets a download link;
-webhook retries and Recover access provide another delivery path.
-Refunds revoke future downloads, but cannot erase files already downloaded.
-Access links are bearer links: someone holding a buyer's link can use it until expiry.
-This is access control, not DRM or a guarantee against redistribution.
-Keep the purchased ZIP available as blueprint-v1.zip; do not replace it with a
-different paid product or change the product identifier for existing orders.
-
-TECHNICAL REFERENCES CHECKED
-Razorpay integration: https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps/
-Webhook validation: https://razorpay.com/docs/webhooks/validate-test/
-Vercel Node entry: https://vercel.com/docs/functions/runtimes/node-js
-Supabase downloads: https://supabase.com/docs/guides/storage/serving/downloads
-Resend email API: https://resend.com/docs/api-reference/emails/send-email
-Consumer rules source: https://consumeraffairs.gov.in/public/upload/files/E%20commerce%20rules_1732703966.pdf
+Run from repository root:
+  npm ci
+  npm test

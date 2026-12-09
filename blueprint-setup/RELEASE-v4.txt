@@ -1,0 +1,41 @@
+AI DROPSHIPPING AUTOMATION BY CHIRAG SHARMA - RELEASE v4
+
+STATUS: CODE PREPARED; NOT YET VERIFIED FOR PRODUCTION SALES
+
+This branch contains the public application only. Never commit paid prompt
+payloads, buyer PDFs/ZIPs, source recordings, credentials or customer records.
+
+BUYER FLOW
+Verified purchase -> optional three questions (budget, product research count,
+India or International/United States) -> one buyer page with actual plan summary,
+setup prompt, nine roadmap groups retaining14 prompts, resources and optional
+separate mentorship CTA. Supplied creator portrait is a public asset.
+
+PRIVATE FILES REQUIRED BEFORE DEPLOYING THIS BACKEND
+Existing private bucket: blueprint-private
+  blueprint-guide-v4.json
+  blueprint-v4.zip
+Use the separately supplied owner release bundle, not GitHub. Preserve old keys.
+Backend verifies captured payment, entitlement and refund status before delivery
+and applies a purchase-specific PDF licence. No public download URLs.
+
+VERIFICATION COMPLETED LOCALLY
+51 unit/service tests, single-page DOM checks, chosen market/research count,
+copy behavior, private delivery/watermark fixtures. These use simulated services.
+
+RELEASE HOLDS
+1. Confirm private v4 objects have been uploaded and match the intended edition.
+2. Complete desktop/mobile visual and full PDF privacy review. Raw VSL and source
+   footage remain excluded; only previously cleared silent extracts are included.
+3. Verify deployed test-mode payment, email receipt, access and licensed downloads.
+4. Obtain production deployment approval; then deploy the reviewed public diff.
+5. Only with explicit approval, run a real payment and confirm end-to-end receipt.
+
+Do not infer launch readiness from passing unit tests or a successful Git push.
+Do not change cohort routes/entitlements. Keep existing private objects for rollback.
+The branch has automatic Git deployment disabled; leave that until deployment
+is authorised. No live payment, external message or ad spend is authorised here.
+
+Run from repository root:
+  npm ci
+  npm test

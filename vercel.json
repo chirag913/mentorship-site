@@ -63,5 +63,8 @@
     "api/blueprint.mjs": {
       "maxDuration": 60
     }
+  },
+  "git": {
+    "deploymentEnabled": false
   }
 }
