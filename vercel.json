@@ -65,6 +65,9 @@
     }
   },
   "git": {
-    "deploymentEnabled": false
+    "deploymentEnabled": {
+      "main": false,
+      "codex/blueprint-beginner-premium": true
+    }
   }
 }
