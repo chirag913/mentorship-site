@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.vercel/
+node_modules/
+AI-Dropshipping-Blueprint-Prompt-Pack.zip
+blueprint-v1.zip
+private-delivery/

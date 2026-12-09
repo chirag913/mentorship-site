@@ -1,0 +1,14 @@
+# Set these privately in Vercel project settings, not in GitHub or chat.
+CHECKOUT_ENABLED=false
+SITE_URL=https://your-approved-domain.example
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+DOWNLOAD_TOKEN_SECRET=
+RESEND_API_KEY=
+EMAIL_FROM=
+# EMAIL_FROM must use a verified Resend sender domain, not an unverified Gmail From address.
+# Buyer replies go to the approved support Gmail address.
+# DOWNLOAD_TOKEN_SECRET must be at least 32 random characters, independently generated.
