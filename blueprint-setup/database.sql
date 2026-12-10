@@ -2,7 +2,7 @@
 create table if not exists public.blueprint_orders (
  order_id text primary key,
  email text not null,
- amount integer not null check(amount=199900),
+ amount integer not null check(amount=199900 or (amount=100 and email='chiragsharmadm@gmail.com' and terms_version='owner-payment-check-2026-12-10')),
  currency text not null check(currency='INR'),
  product text not null check(product='blueprint-prompts-1'),
  status text not null check(status in ('pending','paid','revoked')),
